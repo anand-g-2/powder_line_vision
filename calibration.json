@@ -1,0 +1,15 @@
+{
+  "weighing_region": [
+    321,
+    639,
+    886,
+    392
+  ],
+  "display_region": [
+    837,
+    405,
+    247,
+    89
+  ],
+  "rotation_degrees": 9.5
+}

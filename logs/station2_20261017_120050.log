@@ -1,0 +1,64 @@
+Loading models/detection/runs/plate_v4_yolo11n/weights/best_ncnn_model for NCNN inference...
+2026-10-17 12:00:55 [info     ] plate_detector.warmed_up       seconds=1.32
+2026-10-17 12:01:01 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:01:24 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:01:31 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:01:45 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:01:45 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:01:52 [info     ] pour_sequence_station.reset_by_operator cycle=1
+2026-10-17 12:01:52 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:01:59 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:02:01 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:02:21 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:02:21 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:02:27 [info     ] pour_sequence_station.reset_by_operator cycle=2
+2026-10-17 12:02:27 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:02:31 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:02:35 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:02:42 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:02:42 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:02:42 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:02:44 [info     ] pour_sequence_station.reset_by_operator cycle=3
+2026-10-17 12:02:44 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:03:01 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:03:10 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:03:31 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:03:32 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:03:32 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:03:35 [info     ] pour_sequence_station.reset_by_operator cycle=4
+2026-10-17 12:03:35 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:03:46 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:04:01 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:04:08 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:04:09 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:04:22 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:04:22 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:04:28 [info     ] pour_sequence_station.reset_by_operator cycle=5
+2026-10-17 12:04:28 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:04:29 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:04:31 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:04:44 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:04:44 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:04:59 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:04:59 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:05:01 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:05:05 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:05:05 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:05:31 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:05:34 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:05:34 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:05:35 [info     ] pour_sequence_station.reset_by_operator cycle=6
+2026-10-17 12:05:35 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate', 'blue_plate', 'blue_plate']
+2026-10-17 12:05:41 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:05:56 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:05:56 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:06:01 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=4.9 min_fps=8.0
+2026-10-17 12:06:08 [info     ] pour_sequence_station.reset_by_operator cycle=7
+2026-10-17 12:06:08 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:06:10 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:06:17 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:06:17 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:06:17 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:06:26 [info     ] pour_sequence_station.reset_by_operator cycle=8
+2026-10-17 12:06:26 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:06:27 [info     ] run_pour_sequence_station.stopped

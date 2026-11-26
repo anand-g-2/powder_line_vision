@@ -1,0 +1,4 @@
+Loading models/detection/runs/plate_v5_run1_baseline/weights/best_ncnn_model for NCNN inference...
+2026-11-05 16:50:11 [info     ] plate_detector.warmed_up       seconds=2.59
+2026-11-05 16:50:19 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=1
+2026-11-05 16:50:31 [info     ] run_pour_sequence_station.stopped

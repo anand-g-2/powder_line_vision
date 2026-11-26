@@ -1,0 +1,28 @@
+# powder_line_vision -- remote desktop (TigerVNC + XFCE) for maintenance.
+#
+# A separate virtual desktop on display :2 (port 5902), independent of the
+# Pi's own GNOME/Wayland screen, so it works with no monitor attached and
+# nobody logged in. Listens on localhost only: connect through an SSH tunnel
+# (docs/DEPLOYMENT.md, "Remote desktop"). The desktop is started by
+# ~/.config/tigervnc/xstartup, which forces XFCE onto X11.
+#
+# Installed by deploy/install_vnc.sh.
+
+[Unit]
+Description=Powder line vision remote desktop (VNC :2)
+After=network.target systemd-user-sessions.service
+
+[Service]
+Type=simple
+User=cvoperator
+Group=cvoperator
+WorkingDirectory=/home/cvoperator
+# Clears a stale lock left by an unclean shutdown; fails harmlessly otherwise.
+ExecStartPre=-/usr/bin/vncserver -kill :2
+ExecStart=/usr/bin/vncserver :2 -fg -localhost yes
+ExecStop=/usr/bin/vncserver -kill :2
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

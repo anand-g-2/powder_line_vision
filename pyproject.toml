@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: slower tests that wire multiple real components together (no mocks), some needing a real trained DigitCNN checkpoint.",
+    "paddle_gpu: needs real paddlepaddle-gpu. Cannot run in the same pytest process as torch-dependent tests on this machine (both bundle CUDA pybind11 bindings that collide). Documents which file needs this, but the split must be done by PATH (--ignore=tests/unit/test_paddle_display_reader.py / targeting that file directly) -- pytest collection imports every file under testpaths before `-m` filtering applies, so `-m` alone doesn't avoid the conflict. See README.md §7.",
+]

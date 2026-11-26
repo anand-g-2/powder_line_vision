@@ -1,0 +1,14 @@
+{
+  "0": {
+    "auto_exposure": null,
+    "exposure": null,
+    "gain": 525.0,
+    "auto_wb": null,
+    "wb_temperature": null,
+    "brightness": 54.0,
+    "contrast": 6.0,
+    "gamma": 110.0,
+    "sharpness": 3.0,
+    "backlight": 54.0
+  }
+}

@@ -1,0 +1,10 @@
+# Secrets: user accounts (password hashes) and auth scratch files
+webapp/auth.db
+webapp/auth.db-*
+.auth-work/
+.env
+.env.*
+
+# Python bytecode caches (rebuilt automatically)
+__pycache__/
+*.py[cod]

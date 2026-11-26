@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iverto Vision Platform — Station Monitoring</title>
+  <meta name="auth-csrf-token" content="{{ auth_csrf_token }}">
+  <meta name="auth-expires-at" content="{{ auth_expires_at }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="iverto.ai" class="brand-logo">
+      </div>
+      <div class="nav-section-label">MONITORING</div>
+      <nav class="nav">
+        <button class="nav-item active" type="button" data-page="overview">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-page="live-monitoring">
+          <svg viewBox="0 0 24 24" class="nav-icon"><rect x="2" y="6" width="14" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 11l6-3.5v9L16 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+          <span>Live Monitoring</span>
+        </button>
+        <button class="nav-item" type="button" data-page="analytics">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 20V10M11 20V4M18 20v-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <span>Analytics</span>
+        </button>
+      </nav>
+      <div class="nav-section-label">SETUP</div>
+      <nav class="nav">
+        <button class="nav-item" type="button" data-page="calibration">
+          <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <span>Calibration</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <svg viewBox="0 0 24 24" class="shield-icon"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          <span>Powered by <strong>Iverto Vision Platform</strong></span>
+        </div>
+        <div class="topbar-right">
+          <span class="auth-user-name">{{ auth_user.username }}</span>
+          {% if auth_user.is_admin %}
+          <a class="auth-link" href="{{ url_for('auth.users') }}">User accounts</a>
+          {% endif %}
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ auth_csrf_token }}">
+            <button class="auth-button auth-button-secondary" type="submit">Sign out</button>
+          </form>
+          <span class="pill pill-gpu">
+            <svg viewBox="0 0 24 24" class="pill-icon"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>
+            Live Relay
+          </span>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ================= Overview ================= -->
+        <section class="page" data-page="overview">
+          <h1>Store Overview</h1>
+          <p class="subtitle">Today's batches, mixing outcomes, and hour-by-hour pass/fail trends.</p>
+
+          <div class="stat-grid stat-grid-2" data-role="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label"><svg viewBox="0 0 24 24" class="stat-icon"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3 11h18M8 7V4h8v3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>BATCHES TODAY</div>
+              <div class="stat-value" data-role="stat-batches">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label"><svg viewBox="0 0 24 24" class="stat-icon"><circle cx="12" cy="13" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 4h6M12 4v3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>SUCCESSFUL MIXING</div>
+              <div class="stat-value" data-role="stat-mixing">—</div>
+            </div>
+          </div>
+
+          <div class="chart-panels chart-panels-single">
+            <div class="chart-card">
+              <div class="chart-head">
+                <h3>Mixing — Hourly Pass / Fail <span class="chart-head-sub">Today</span></h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="legend-dot legend-dot-success"></i>Success</span>
+                  <span class="legend-item"><i class="legend-dot legend-dot-fail"></i>Fail</span>
+                </div>
+              </div>
+              <div class="chart-body" data-role="chart-mixing-overview"></div>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Pour Sequence Verification — System Health</h2>
+          <div class="stat-grid" data-role="health-grid">
+            <div class="stat-card">
+              <div class="stat-label"><svg viewBox="0 0 24 24" class="stat-icon"><path d="M4 18a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M12 18l4-6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>PROCESSING FPS</div>
+              <div class="stat-value" data-role="health-fps">—</div>
+              <div class="stat-sub" data-role="health-fps-sub">Pour Sequence Verification not running</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label"><svg viewBox="0 0 24 24" class="stat-icon"><rect x="4" y="6" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 6v12M12 6v12M16 6v12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>MEMORY USED</div>
+              <div class="stat-value" data-role="health-mem">—</div>
+              <div class="stat-sub" data-role="health-mem-sub"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label"><svg viewBox="0 0 24 24" class="stat-icon"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>CPU</div>
+              <div class="stat-value" data-role="health-cpu">—</div>
+              <div class="stat-sub" data-role="health-cpu-sub"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Live Monitoring ================= -->
+        <section class="page" data-page="live-monitoring" hidden>
+          <h1>Live Monitoring</h1>
+          <p class="subtitle">Calibrate the station first (Calibration page), then press <strong>Start</strong> to run it on its assigned camera. A station started from a terminal with <code>--webapp-url</code> pointing here shows up the same way.</p>
+
+          <div class="stations stations-single">
+            <section class="station-card" data-station="station2">
+              <div class="station-header">
+                <h2>Pour Sequence Verification</h2>
+                <span class="status-badge" data-role="status-badge">Idle</span>
+              </div>
+
+              <div class="video-frame">
+                <img data-role="stream" hidden>
+                <div class="video-placeholder" data-role="placeholder">
+                  <svg viewBox="0 0 24 24" class="placeholder-icon"><rect x="2" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M16 10l6-3v10l-6-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+                  <span>Waiting for this station's pipeline to start…</span>
+                </div>
+                <div class="live-badge" data-role="live-badge" hidden>
+                  <span class="live-dot"></span>
+                  <span data-role="live-text">LIVE</span>
+                </div>
+              </div>
+
+              <div class="station-controls">
+                <button type="button" class="btn btn-primary" data-role="start-btn">Start</button>
+                <button type="button" class="btn" data-role="stop-btn" disabled>Stop</button>
+                <button type="button" class="btn btn-nc" data-role="reset-cycle-btn" hidden>Reset NC cycle</button>
+                <span class="station-process-text" data-role="process-text"></span>
+              </div>
+              <div class="error-text" data-role="process-error" hidden></div>
+              <pre class="process-log" data-role="process-log" hidden></pre>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= Analytics ================= -->
+        <section class="page" data-page="analytics" hidden>
+          <h1>Analytics</h1>
+          <p class="subtitle">Filter batch outcomes by day, week, month, or a custom date range.</p>
+
+          <div class="filter-bar">
+            <div class="segmented" data-role="range-select">
+              <button type="button" class="segmented-btn active" data-range="day">Day</button>
+              <button type="button" class="segmented-btn" data-range="week">Week</button>
+              <button type="button" class="segmented-btn" data-range="month">Month</button>
+              <button type="button" class="segmented-btn" data-range="custom">Custom range</button>
+            </div>
+
+            <div class="filter-controls">
+              <label class="filter-field" data-role="field-date">
+                <span>Date</span>
+                <input type="date" data-role="input-date">
+              </label>
+              <label class="filter-field" data-role="field-month" hidden>
+                <span>Month</span>
+                <input type="month" data-role="input-month">
+              </label>
+              <label class="filter-field" data-role="field-from" hidden>
+                <span>From</span>
+                <input type="date" data-role="input-from">
+              </label>
+              <label class="filter-field" data-role="field-to" hidden>
+                <span>To</span>
+                <input type="date" data-role="input-to">
+              </label>
+
+              <div class="segmented segmented-sm" data-role="mode-select" hidden>
+                <button type="button" class="segmented-btn active" data-mode="daily">Day-wise</button>
+                <button type="button" class="segmented-btn" data-mode="hourly_avg">Avg hour-wise</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-text" data-role="analytics-error" hidden></div>
+
+          <div class="stat-grid stat-grid-2" data-role="analytics-stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">BATCHES</div>
+              <div class="stat-value" data-role="analytics-stat-batches">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">SUCCESSFUL MIXING</div>
+              <div class="stat-value" data-role="analytics-stat-mixing">—</div>
+            </div>
+          </div>
+
+          <div class="chart-panels chart-panels-single">
+            <div class="chart-card">
+              <div class="chart-head">
+                <h3>Mixing — Pass / Fail</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="legend-dot legend-dot-success"></i>Success</span>
+                  <span class="legend-item"><i class="legend-dot legend-dot-fail"></i>Fail</span>
+                </div>
+              </div>
+              <div class="chart-body" data-role="chart-mixing-analytics"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Calibration ================= -->
+        <section class="page" data-page="calibration" hidden>
+          <h1>Calibration</h1>
+          <p class="subtitle">Capture a frame from the pouring station's camera and draw its pour zone.</p>
+
+          <div class="calib-layout">
+            <div class="calib-main">
+              <div class="device-assign-panel" data-role="device-assign-panel" hidden>
+                <p data-role="device-assign-message">No camera assigned yet for this station.</p>
+                <button type="button" class="btn" data-role="detect-cameras-btn">Detect Cameras</button>
+                <div class="device-grid" data-role="device-grid"></div>
+              </div>
+
+              <div class="calib-preview-wrap">
+                <img data-role="calib-mjpeg-src" hidden>
+                <canvas data-role="calib-canvas" hidden></canvas>
+                <div class="video-placeholder" data-role="calib-placeholder">
+                  <span>Select a camera above to begin.</span>
+                </div>
+              </div>
+
+              <div class="calib-actions">
+                <button type="button" class="btn" data-role="reassign-btn" hidden>Reassign camera</button>
+                <button type="button" class="btn btn-primary" data-role="capture-btn" disabled>Capture frame for region marking</button>
+                <button type="button" class="btn" data-role="redo-btn" hidden>Redo</button>
+                <button type="button" class="btn btn-primary" data-role="save-regions-btn" hidden disabled>Save Calibration</button>
+              </div>
+              <div class="calib-step-status" data-role="calib-step-status"></div>
+              <div class="error-text" data-role="calib-error" hidden></div>
+            </div>
+
+            <div class="calib-sidebar">
+              <div class="calib-panel" data-role="rotation-panel">
+                <h3>Rotation</h3>
+                <label class="cap-slider-row">
+                  <span>Degrees</span>
+                  <input type="range" data-role="rotation-slider" min="-15" max="15" step="0.5" value="0">
+                  <span class="cap-value" data-role="rotation-value">0.0</span>
+                </label>
+                <p class="calib-hint">Saved together with the region(s) via Save Calibration. Changing it after capture clears marked regions.</p>
+              </div>
+
+              <div class="calib-panel" data-role="image-panel" hidden>
+                <h3>Camera Image <span class="chart-head-sub">Camera 2</span></h3>
+                <div data-role="image-sliders"></div>
+                <p class="calib-hint">Changes show in the live preview straight away but aren't kept until saved. Saved values are applied every time Pour Sequence Verification (or this preview) opens the camera.</p>
+                <button type="button" class="btn btn-primary calib-panel-btn" data-role="image-save-btn" disabled>Save camera settings</button>
+                <button type="button" class="btn calib-panel-btn" data-role="image-revert-btn" disabled>Discard unsaved changes</button>
+                <div class="calib-panel-status" data-role="image-status"></div>
+              </div>
+
+              <form class="calib-panel" data-role="sequence-panel" novalidate>
+                <h3>Pour Order <span class="chart-head-sub">Camera 2</span></h3>
+                <label class="calib-field">
+                  <span>First plate</span>
+                  <select data-role="sequence-first"></select>
+                </label>
+                <label class="calib-field">
+                  <span>Second plate</span>
+                  <select data-role="sequence-second"></select>
+                </label>
+                <label class="calib-field">
+                  <span>Max gap before NC (s)</span>
+                  <input type="number" step="0.5" min="0.5" required data-role="sequence-timeout"
+                         title="NC if the second plate isn't poured within this many seconds of the first plate leaving the pour zone. Applies the next time Pour Sequence Verification is started.">
+                </label>
+                <button type="submit" class="btn btn-primary calib-panel-btn">Save to config</button>
+                <div class="calib-panel-status" data-role="sequence-status"></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Station 2's NC prompt (webapp/static/app.js, setupNcPrompt). Lives
+       outside the pages so it shows whichever page is open. -->
+  <div class="modal-backdrop" data-role="nc-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nc-modal-title">
+      <div class="modal-header">
+        <span class="nc-chip">NC</span>
+        <h2 id="nc-modal-title">Wrong pour order</h2>
+      </div>
+      <p class="modal-reason" data-role="nc-reason"></p>
+      <p class="modal-pours">Pours this cycle: <strong data-role="nc-pours"></strong></p>
+      <p class="modal-hint">The NC stays on, and any further pours count toward this same mould, until you reset. Reset once this mould has been pressed and scrapped; the next pour is then judged as a new mould.</p>
+      <div class="error-text" data-role="nc-error" hidden></div>
+      <p class="modal-note" data-role="nc-stopped-note" hidden>Pour Sequence Verification has stopped, so there's nothing left to reset. This NC was not reset.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-role="nc-keep-btn">Keep NC</button>
+        <button type="button" class="btn btn-primary" data-role="nc-reset-btn">Reset cycle</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='auth.js') }}"></script>
+  <script src="{{ url_for('static', filename='calibration.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

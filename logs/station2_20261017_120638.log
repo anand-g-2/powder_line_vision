@@ -1,0 +1,322 @@
+Loading models/detection/runs/plate_v4_yolo11n/weights/best_ncnn_model for NCNN inference...
+2026-10-17 12:06:43 [info     ] plate_detector.warmed_up       seconds=1.32
+2026-10-17 12:06:46 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:07:16 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:07:16 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:07:19 [info     ] pour_sequence_station.reset_by_operator cycle=1
+2026-10-17 12:07:19 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:07:21 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:07:27 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:07:27 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:07:27 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:07:30 [info     ] pour_sequence_station.reset_by_operator cycle=2
+2026-10-17 12:07:30 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:07:56 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:08:02 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:08:02 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:08:02 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:08:10 [info     ] pour_sequence_station.reset_by_operator cycle=3
+2026-10-17 12:08:10 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:08:32 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:08:38 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:08:38 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:08:38 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:08:41 [info     ] pour_sequence_station.reset_by_operator cycle=4
+2026-10-17 12:08:41 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:09:07 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:09:13 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:09:13 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:09:13 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:09:20 [info     ] pour_sequence_station.reset_by_operator cycle=5
+2026-10-17 12:09:20 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:09:41 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:09:48 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:09:48 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:09:48 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:09:51 [info     ] pour_sequence_station.reset_by_operator cycle=6
+2026-10-17 12:09:51 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:10:16 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:10:22 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:10:22 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:10:22 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:10:26 [info     ] pour_sequence_station.reset_by_operator cycle=7
+2026-10-17 12:10:26 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:10:51 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:10:58 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:10:58 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:10:58 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:11:14 [info     ] pour_sequence_station.reset_by_operator cycle=8
+2026-10-17 12:11:14 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:11:27 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:11:33 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:11:33 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:11:33 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:11:35 [info     ] pour_sequence_station.reset_by_operator cycle=9
+2026-10-17 12:11:35 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:12:03 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:12:09 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:12:09 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:12:09 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:12:13 [info     ] pour_sequence_station.reset_by_operator cycle=10
+2026-10-17 12:12:13 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:12:51 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:13:21 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:13:21 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:13:28 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:13:28 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:13:35 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:13:35 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:13:42 [info     ] pour_sequence_station.reset_by_operator cycle=11
+2026-10-17 12:13:42 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate', 'blue_plate']
+2026-10-17 12:14:07 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:14:16 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:14:16 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:14:16 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:14:19 [info     ] pour_sequence_station.reset_by_operator cycle=12
+2026-10-17 12:14:19 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:14:46 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:15:08 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:15:08 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:15:17 [info     ] pour_sequence_station.reset_by_operator cycle=13
+2026-10-17 12:15:17 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:15:21 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:15:28 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:15:28 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:15:28 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:15:54 [info     ] pour_sequence_station.reset_by_operator cycle=14
+2026-10-17 12:15:54 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:15:57 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:16:05 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:16:05 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:16:05 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:16:15 [info     ] pour_sequence_station.reset_by_operator cycle=15
+2026-10-17 12:16:15 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:16:34 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:16:41 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:16:41 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:16:41 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:16:44 [info     ] pour_sequence_station.reset_by_operator cycle=16
+2026-10-17 12:16:44 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:17:12 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:17:19 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:17:19 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:17:19 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:17:30 [info     ] pour_sequence_station.reset_by_operator cycle=17
+2026-10-17 12:17:30 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:17:48 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:17:55 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:17:55 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:17:55 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:17:58 [info     ] pour_sequence_station.reset_by_operator cycle=18
+2026-10-17 12:17:58 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:18:26 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:18:33 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:18:33 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:18:33 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:18:35 [info     ] pour_sequence_station.reset_by_operator cycle=19
+2026-10-17 12:18:35 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:19:02 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:19:09 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:19:09 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:19:09 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:19:11 [info     ] pour_sequence_station.reset_by_operator cycle=20
+2026-10-17 12:19:11 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:19:38 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:19:45 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:19:45 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:19:45 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:19:55 [info     ] pour_sequence_station.reset_by_operator cycle=21
+2026-10-17 12:19:55 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:20:14 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:20:20 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:20:20 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:20:20 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:20:23 [info     ] pour_sequence_station.reset_by_operator cycle=22
+2026-10-17 12:20:23 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:20:50 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:20:56 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:20:56 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:20:56 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:21:02 [info     ] pour_sequence_station.reset_by_operator cycle=23
+2026-10-17 12:21:02 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:21:28 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:21:34 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:21:34 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:21:34 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:21:39 [info     ] pour_sequence_station.reset_by_operator cycle=24
+2026-10-17 12:21:39 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:22:03 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:22:25 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:22:25 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:22:28 [info     ] pour_sequence_station.reset_by_operator cycle=25
+2026-10-17 12:22:28 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:22:39 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:22:46 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:22:46 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:22:46 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:22:52 [info     ] pour_sequence_station.reset_by_operator cycle=26
+2026-10-17 12:22:52 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:29:23 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:29:30 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:29:30 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:29:30 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:29:38 [info     ] pour_sequence_station.reset_by_operator cycle=27
+2026-10-17 12:29:38 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:30:17 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:30:24 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:30:24 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:30:24 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:30:27 [info     ] pour_sequence_station.reset_by_operator cycle=28
+2026-10-17 12:30:27 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:30:55 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:31:02 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:31:02 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:31:02 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:31:04 [info     ] pour_sequence_station.reset_by_operator cycle=29
+2026-10-17 12:31:04 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:31:31 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:31:38 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:31:38 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:31:38 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:31:42 [info     ] pour_sequence_station.reset_by_operator cycle=30
+2026-10-17 12:31:42 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:32:08 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:32:30 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:32:30 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:32:46 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:32:46 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:32:53 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:32:53 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:33:22 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:33:22 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:33:29 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:33:29 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:33:59 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:33:59 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:34:06 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:34:06 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:34:36 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:34:36 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:34:42 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:34:42 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:35:12 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:35:12 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:35:20 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:35:20 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:35:55 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:35:55 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:36:33 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:36:33 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:36:40 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:36:40 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:37:10 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:37:10 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:37:17 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:37:17 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:38:13 [info     ] pour_sequence_station.reset_by_operator cycle=31
+2026-10-17 12:38:13 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate']
+2026-10-17 12:40:40 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:40:47 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:40:47 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:40:47 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:41:16 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:41:16 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:41:52 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:41:52 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:41:59 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:41:59 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:42:19 [info     ] pour_sequence_station.reset_by_operator cycle=32
+2026-10-17 12:42:19 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate', 'blue_plate', 'blue_plate', 'blue_plate']
+2026-10-17 12:42:28 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:42:35 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:42:35 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:42:35 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:42:37 [info     ] pour_sequence_station.reset_by_operator cycle=33
+2026-10-17 12:42:37 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:43:04 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:43:11 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:43:11 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:43:11 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:43:13 [info     ] pour_sequence_station.reset_by_operator cycle=34
+2026-10-17 12:43:13 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:43:40 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:43:47 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:43:47 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:43:47 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:43:49 [info     ] pour_sequence_station.reset_by_operator cycle=35
+2026-10-17 12:43:49 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:44:16 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:44:38 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:44:38 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:44:41 [info     ] pour_sequence_station.reset_by_operator cycle=36
+2026-10-17 12:44:41 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:44:52 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:45:14 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:45:14 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:45:22 [info     ] pour_sequence_station.reset_by_operator cycle=37
+2026-10-17 12:45:22 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:45:29 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:45:36 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:45:36 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:45:36 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:45:38 [info     ] pour_sequence_station.reset_by_operator cycle=38
+2026-10-17 12:45:38 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:46:05 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:46:27 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:46:27 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:46:39 [info     ] pour_sequence_station.reset_by_operator cycle=39
+2026-10-17 12:46:39 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:46:42 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:46:49 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:46:49 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:46:49 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:46:52 [info     ] pour_sequence_station.reset_by_operator cycle=40
+2026-10-17 12:46:52 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:47:19 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:47:41 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:47:41 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:47:54 [info     ] pour_sequence_station.pour     colour=blue_plate plates=1
+2026-10-17 12:47:54 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:47:59 [info     ] pour_sequence_station.reset_by_operator cycle=41
+2026-10-17 12:47:59 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:48:01 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:48:16 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:48:16 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:48:30 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:48:30 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:48:57 [info     ] pour_sequence_station.reset_by_operator cycle=42
+2026-10-17 12:48:57 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:49:06 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:49:28 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:49:28 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:50:04 [info     ] pour_sequence_station.reset_by_operator cycle=43
+2026-10-17 12:50:04 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate']
+2026-10-17 12:50:18 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:50:25 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:50:25 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:50:25 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:50:28 [info     ] pour_sequence_station.reset_by_operator cycle=44
+2026-10-17 12:50:28 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:50:55 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:51:01 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:51:01 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate'
+2026-10-17 12:51:01 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate', 'blue_plate'] reason='blue_plate poured twice before red_plate' snapshot_path=None
+2026-10-17 12:51:31 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:51:31 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:51:34 [info     ] pour_sequence_station.reset_by_operator cycle=45
+2026-10-17 12:51:34 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate', 'blue_plate']
+2026-10-17 12:51:37 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:51:52 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:51:52 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:52:18 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:52:18 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:52:20 [info     ] pour_sequence_station.reset_by_operator cycle=46
+2026-10-17 12:52:20 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:52:24 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:52:39 [info     ] pour_sequence_station.decision decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate'
+2026-10-17 12:52:39 [info     ] pour_sequence_station.event    decision=FAIL pours=['blue_plate'] reason='no red_plate detected for more than 15 s after blue_plate' snapshot_path=None
+2026-10-17 12:52:53 [info     ] pour_sequence_station.pour     colour=blue_plate plates=2
+2026-10-17 12:52:53 [info     ] mould_cycle_gate.pour_after_fail class_name=blue_plate
+2026-10-17 12:52:56 [info     ] pour_sequence_station.reset_by_operator cycle=47
+2026-10-17 12:52:56 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['blue_plate', 'blue_plate']
+2026-10-17 12:53:15 [info     ] run_pour_sequence_station.stopped

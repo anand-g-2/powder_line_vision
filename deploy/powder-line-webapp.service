@@ -1,0 +1,35 @@
+# powder_line_vision -- webapp (dashboard + station launcher) as a boot-time service.
+#
+# Starts `python -m webapp.app` at boot, before anyone logs in, and restarts
+# it if it crashes. Stations are NOT separate services: the dashboard's
+# Start buttons, or webapp/autostart.py when the station's config has
+# `autostart: true`, launch them as children of this process
+# (webapp/station_runner.py), so they inherit the token and camera access
+# below. Stopping/restarting this service stops them too.
+#
+# Installed by deploy/install_service.sh -- see docs/DEPLOYMENT.md.
+
+[Unit]
+Description=Powder line vision webapp
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=cvoperator
+Group=cvoperator
+# Camera access without a desktop login: /dev/video* is root:video, and the
+# per-login ACL that lets cvoperator open it only exists while someone is
+# logged in at the Pi's own screen.
+SupplementaryGroups=video
+WorkingDirectory=/home/cvoperator/Documents/powder_line_vision
+# POWDER_AUTH_STATION_TOKEN, shared with interactive shells via ~/.bashrc.
+EnvironmentFile=/home/cvoperator/.config/powder_line_vision/station.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/cvoperator/miniconda3/envs/.venv/bin/python -m webapp.app
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

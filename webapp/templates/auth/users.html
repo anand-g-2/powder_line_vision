@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User accounts | Iverto Vision Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+  <main class="auth-page auth-users-page">
+    <div class="auth-users-shell">
+      <header class="auth-users-header">
+        <div class="auth-brand auth-brand-compact">
+          <img src="{{ url_for('static', filename='logo.png') }}" alt="iverto.ai" class="auth-logo">
+          <span>Station monitoring</span>
+        </div>
+        <div class="auth-user-menu">
+          <a class="auth-link" href="{{ url_for('index') }}">Back to monitoring</a>
+          <span class="auth-user-name">{{ auth_user.username }}</span>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ auth_csrf_token }}">
+            <button class="auth-button auth-button-secondary" type="submit">Sign out</button>
+          </form>
+        </div>
+      </header>
+
+      <section class="auth-users-intro" aria-labelledby="auth-users-title">
+        <h1 id="auth-users-title">User accounts</h1>
+        <p>Manage access for station monitoring operators.</p>
+      </section>
+
+      {% if error %}
+      <div class="auth-notice auth-notice-error" role="alert">{{ error }}</div>
+      {% endif %}
+      {% if message %}
+      <div class="auth-notice auth-notice-success" role="status">{{ message }}</div>
+      {% endif %}
+
+      <div class="auth-users-grid">
+        <section class="auth-panel" aria-labelledby="auth-create-title">
+          <h2 id="auth-create-title">Create user</h2>
+          <form class="auth-form" method="post" action="{{ url_for('auth.create_user') }}">
+            <input type="hidden" name="csrf_token" value="{{ auth_csrf_token }}">
+
+            <div class="auth-field">
+              <label for="new-username">Username</label>
+              <input id="new-username" name="username" type="text" minlength="3" maxlength="64" required autocomplete="username">
+            </div>
+
+            <div class="auth-field">
+              <label for="new-password">Password</label>
+              <input id="new-password" name="password" type="password" minlength="12" maxlength="1024" required autocomplete="new-password">
+              <p class="auth-field-help">Use 12 or more characters.</p>
+            </div>
+
+            <label class="auth-checkbox">
+              <input name="is_admin" type="checkbox" value="1">
+              <span>Administrator access</span>
+            </label>
+
+            <button class="auth-button auth-button-primary" type="submit">Create user</button>
+          </form>
+        </section>
+
+        <section class="auth-panel" aria-labelledby="auth-list-title">
+          <div class="auth-panel-heading">
+            <h2 id="auth-list-title">Accounts</h2>
+            <span class="auth-count">{{ users|length }}</span>
+          </div>
+
+          {% if users %}
+          <div class="auth-account-list">
+            {% for user in users %}
+            <article class="auth-account">
+              <div class="auth-account-summary">
+                <h3>{{ user.username }}</h3>
+                <p>{{ 'Admin' if user.is_admin else 'User' }} <span aria-hidden="true">&middot;</span> {{ 'Active' if user.enabled else 'Disabled' }}</p>
+              </div>
+
+              <div class="auth-account-actions">
+                <form method="post" action="{{ url_for('auth.set_enabled', user_id=user.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ auth_csrf_token }}">
+                  <input type="hidden" name="enabled" value="{{ '0' if user.enabled else '1' }}">
+                  <button class="auth-button auth-button-secondary" type="submit">{{ 'Disable' if user.enabled else 'Enable' }}</button>
+                </form>
+
+                <form class="auth-reset-form" method="post" action="{{ url_for('auth.reset_password', user_id=user.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ auth_csrf_token }}">
+                  <label for="reset-password-{{ user.id }}">New password for {{ user.username }}</label>
+                  <div class="auth-reset-controls">
+                    <input id="reset-password-{{ user.id }}" name="password" type="password" minlength="12" maxlength="1024" required autocomplete="new-password">
+                    <button class="auth-button auth-button-primary" type="submit">Reset password</button>
+                  </div>
+                </form>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="auth-empty-state">No user accounts yet. Create the first user to grant station access.</p>
+          {% endif %}
+
+          <p class="auth-account-note">Resetting a password signs that user out. Disabling an account revokes access.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

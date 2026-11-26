@@ -1,0 +1,53 @@
+Loading models/detection/runs/plate_v5_run1_baseline/weights/best_ncnn_model for NCNN inference...
+2026-11-05 16:52:06 [info     ] plate_detector.warmed_up       seconds=1.32
+2026-11-05 16:52:22 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:52:37 [info     ] pour_sequence_station.decision decision=FAIL pours=['yellow_plate'] reason='no red_plate detected for more than 15 s after yellow_plate'
+2026-11-05 16:52:37 [info     ] pour_sequence_station.event    decision=FAIL pours=['yellow_plate'] reason='no red_plate detected for more than 15 s after yellow_plate' snapshot_path=None
+2026-11-05 16:52:56 [info     ] pour_sequence_station.reset_by_operator cycle=1
+2026-11-05 16:52:56 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['yellow_plate']
+2026-11-05 16:53:29 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=1
+2026-11-05 16:53:35 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=1
+2026-11-05 16:53:35 [info     ] pour_sequence_station.decision decision=FAIL pours=['yellow_plate', 'yellow_plate'] reason='yellow_plate poured twice before red_plate'
+2026-11-05 16:53:35 [info     ] pour_sequence_station.event    decision=FAIL pours=['yellow_plate', 'yellow_plate'] reason='yellow_plate poured twice before red_plate' snapshot_path=None
+2026-11-05 16:53:40 [info     ] pour_sequence_station.reset_by_operator cycle=2
+2026-11-05 16:53:40 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['yellow_plate', 'yellow_plate']
+2026-11-05 16:54:00 [warning  ] processing_rate.too_low        detail='pours may be missed -- this machine is too slow for the pour logic' fps=7.9 min_fps=8.0
+2026-11-05 16:54:14 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=1
+2026-11-05 16:54:29 [info     ] pour_sequence_station.decision decision=FAIL pours=['yellow_plate'] reason='no red_plate detected for more than 15 s after yellow_plate'
+2026-11-05 16:54:30 [info     ] pour_sequence_station.event    decision=FAIL pours=['yellow_plate'] reason='no red_plate detected for more than 15 s after yellow_plate' snapshot_path=None
+2026-11-05 16:54:34 [info     ] pour_sequence_station.reset_by_operator cycle=3
+2026-11-05 16:54:34 [info     ] pour_sequence_station.cycle_closed decision=FAIL pours=['yellow_plate']
+2026-11-05 16:55:27 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:55:32 [info     ] pour_sequence_station.pour     colour=red_plate plates=2
+2026-11-05 16:55:32 [info     ] pour_sequence_station.decision decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order'
+2026-11-05 16:55:32 [info     ] pour_sequence_station.event    decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order' snapshot_path=None
+2026-11-05 16:56:04 [info     ] pour_sequence_station.cycle_closed decision=PASS pours=['yellow_plate', 'red_plate']
+2026-11-05 16:56:04 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:56:09 [info     ] pour_sequence_station.pour     colour=red_plate plates=2
+2026-11-05 16:56:09 [info     ] pour_sequence_station.decision decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order'
+2026-11-05 16:56:09 [info     ] pour_sequence_station.event    decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order' snapshot_path=None
+2026-11-05 16:56:41 [info     ] pour_sequence_station.cycle_closed decision=PASS pours=['yellow_plate', 'red_plate']
+2026-11-05 16:56:41 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:56:46 [info     ] pour_sequence_station.pour     colour=red_plate plates=2
+2026-11-05 16:56:46 [info     ] pour_sequence_station.decision decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order'
+2026-11-05 16:56:46 [info     ] pour_sequence_station.event    decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order' snapshot_path=None
+2026-11-05 16:57:17 [info     ] pour_sequence_station.cycle_closed decision=PASS pours=['yellow_plate', 'red_plate']
+2026-11-05 16:57:17 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:57:21 [info     ] pour_sequence_station.pour     colour=red_plate plates=2
+2026-11-05 16:57:21 [info     ] pour_sequence_station.decision decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order'
+2026-11-05 16:57:21 [info     ] pour_sequence_station.event    decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order' snapshot_path=None
+2026-11-05 16:57:55 [info     ] pour_sequence_station.cycle_closed decision=PASS pours=['yellow_plate', 'red_plate']
+2026-11-05 16:57:55 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:58:03 [info     ] pour_sequence_station.pour     colour=red_plate plates=2
+2026-11-05 16:58:03 [info     ] pour_sequence_station.decision decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order'
+2026-11-05 16:58:03 [info     ] pour_sequence_station.event    decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order' snapshot_path=None
+2026-11-05 16:58:48 [info     ] pour_sequence_station.cycle_closed decision=PASS pours=['yellow_plate', 'red_plate']
+2026-11-05 16:58:48 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:58:53 [info     ] pour_sequence_station.pour     colour=red_plate plates=2
+2026-11-05 16:58:53 [info     ] pour_sequence_station.decision decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order'
+2026-11-05 16:58:53 [info     ] pour_sequence_station.event    decision=PASS pours=['yellow_plate', 'red_plate'] reason='yellow_plate then red_plate -- correct order' snapshot_path=None
+2026-11-05 16:59:31 [info     ] pour_sequence_station.cycle_closed decision=PASS pours=['yellow_plate', 'red_plate']
+2026-11-05 16:59:31 [info     ] pour_sequence_station.pour     colour=yellow_plate plates=2
+2026-11-05 16:59:46 [info     ] pour_sequence_station.decision decision=FAIL pours=['yellow_plate'] reason='no red_plate detected for more than 15 s after yellow_plate'
+2026-11-05 16:59:46 [info     ] pour_sequence_station.event    decision=FAIL pours=['yellow_plate'] reason='no red_plate detected for more than 15 s after yellow_plate' snapshot_path=None
+2026-11-05 16:59:51 [info     ] run_pour_sequence_station.stopped

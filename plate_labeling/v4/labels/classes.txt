@@ -1,0 +1,2 @@
+blue_plate
+red_plate

@@ -1,0 +1,179 @@
+# powder_line_vision — Station 1 (Weighing Verification) configuration
+#
+# Every decision/control parameter for the weighing station lives here,
+# in one place, so it can be tuned without touching code. Edit this
+# file and re-run — no code changes needed.
+#
+# Every value here can still be overridden for a single run without
+# editing this file, via a matching command-line flag — see README.md
+# §4.
+
+# --- Recipe / pass-fail decision --------------------------------------
+# A batch succeeds once every target below has seen `count` readings
+# land within `tolerance` of its `value`, in ANY order. There are no
+# colored plates on this line — a reading is matched to a target purely
+# by its numeric value, so no two targets may be within
+# 2*weighing_band_tolerance of each other (the config fails to load if
+# they are, since a reading could then match either ambiguously).
+#
+# A PASS is logged the instant a stable reading lands within tolerance
+# of a target that still has remaining count. A FAIL is logged only
+# once the plate is confirmed removed (see removal_weight_threshold /
+# removal_frames_required below) without ever having landed in
+# tolerance -- an out-of-tolerance reading while the plate is still
+# present is not logged, since the operator may still be
+# adjusting/pouring.
+targets:
+  - value: 10.0
+    count: 2
+  - value: 69.0
+    count: 2
+
+# Maximum allowed deviation from a target's value, in the same units
+# the scale display shows (e.g. kg), that counts as a PASS. The SAME
+# tolerance applies to every target above.
+tolerance: 0.5
+
+# Wider allowed deviation from a target's value that counts as "this
+# plate is plausibly being weighed toward it" at all -- must be greater
+# than tolerance above. E.g. target 10.0, tolerance 0.5,
+# weighing_band_tolerance 2.0: readings 8.0-12.0 count as an
+# in-progress weighing of this target (so a FAIL on removal is logged
+# against it), but only 9.5-10.5 actually PASS. Must stay above
+# removal_weight_threshold's reach into every target (value -
+# weighing_band_tolerance must exceed removal_weight_threshold) -- the
+# config fails to load otherwise, since a reading could then be
+# ambiguously both "being weighed" and "removed".
+weighing_band_tolerance: 2.0
+
+# --- Display reading stability (design proposal §4.3) ------------------
+# Digital scales flicker while settling — a reading is only trusted
+# once most of the last several OCR reads agree WITHIN TOLERANCE, not
+# necessarily bit-for-bit identical (see src/reading/stability_gate.py
+# for why: on real footage, OCR output flickers frame-to-frame even
+# during a genuinely steady reading -- e.g. 690/699/689/... for what's
+# really one stable 69.0 -- so requiring an exact-match streak almost
+# never fires for a real target; verified 0 numeric stable events
+# across a full test video with the old exact-match/30-in-a-row
+# approach). Episode segmentation (plate present vs. removed) is a
+# separate, faster signal -- see removal_weight_threshold /
+# removal_frames_required below -- not driven by this stability window.
+
+# How many of the last `window_size` OCR reads must agree (within
+# `tolerance` above) before a reading is accepted as stable -- the "8"
+# in "8 of the last 10". Counterintuitively, LOWER isn't just "faster/
+# noisier" here -- it's actively worse: with a short window, a handful
+# of stray near-zero misreads can themselves form their own quorum
+# during a bad patch, which spuriously looks like "plate removed" mid-
+# placement and splits one physical episode into several logged
+# events. Measured on a real test window: 5-of-10 produced 11 events
+# for what should be ~1-2 real episodes; 8-of-10 produced 4 (the best
+# of several ratios tried); a plain required-N-in-a-row-exact approach
+# (this gate's old design) produced 2. Don't drop this much below 8
+# without re-testing against real footage -- the relationship isn't
+# monotonic in the way it looks at first.
+required_matches: 8
+
+# How many of the most recent OCR reads are considered at all -- the
+# "20" in "8 of the last 20". Must be >= required_matches. One OCR
+# read happens per processed frame, so the wall-clock span this covers
+# depends on the camera/video's frame rate (e.g. at 20fps, a 20-frame
+# window is about 1 s).
+#
+# 20 (not the 10 tuned for the "cnn" backend) because this station now
+# reads the display with PaddleOCR (display_reader_backend below), which
+# only detects something on roughly half of the LED display's frames:
+# 8-of-10 starves for long stretches even while the displayed value is
+# steady, and lowering required_matches instead let coincidentally
+# agreeing noisy frames be confirmed. Keeping 8 matches but widening the
+# window to 20 keeps the noise-robustness and still reaches 8 agreeing
+# reads at PaddleOCR's hit rate (simulated on a real 500-frame sequence
+# from WIN_20261003_15_46_25_Pro.mp4). If you switch back to "cnn", go
+# back to 10.
+window_size: 20
+
+# Plate-removal signal. A plate is removed once the display reads
+# EITHER "UndFLo" OR a real number below removal_weight_threshold --
+# "UndFLo" is shown between plates on many swaps, but not reliably
+# every time (a fast swap can skip straight to a low numeric reading
+# instead, e.g. 0.0 or some other small residual value, with "UndFLo"
+# never appearing at all). Either one counts the same way. Must sit
+# below every target's weighing band (value - weighing_band_tolerance),
+# which the config validates.
+removal_weight_threshold: 4.0
+
+# After a PASS, stability detection is switched off and only re-armed
+# once a removal signal (either kind above) has been read this many
+# frames IN A ROW (the next plate is about to be placed). The same
+# signal confirms removal for the FAIL path. Plates get swapped fast on
+# this line -- keep this low (the operator-observed real range is 5-10
+# frames; default below is conservative within that).
+removal_frames_required: 8
+
+# --- Display reader -------------------------------------------------------
+# How the scale's display is read: "paddleocr" (src/reading/
+# paddle_display_reader.py -- general-purpose OCR, reads the LED
+# display's thin printed-style font with no training) or "cnn"
+# (src/reading/display_reader.py -- the DigitCNN trained on the original
+# display's bold 7-segment glyphs; 0% exact matches on the LED display).
+# PaddleOCR runs on the GPU when paddlepaddle-gpu is installed. It can't
+# share a process with PyTorch -- which is why Station 1's code must never
+# import Station 2's (torch-based) modules; see src/utils/webapp_publisher.py.
+display_reader_backend: paddleocr
+
+# --- Audit snapshot (design proposal §4.3, §6.4) ------------------------
+# Every PASS decision saves the full camera frame to disk as evidence.
+
+# Directory PASS snapshots are written into. Leave this blank (or omit
+# --snapshot-dir on the command line) to disable snapshot saving.
+snapshot_dir: snapshots
+
+# Filename prefix for saved snapshots. A timestamp and a sequence
+# number are appended automatically, e.g.
+# weighing_pass_20260819_143022_123456_000001.jpg
+snapshot_prefix: weighing_pass
+
+# --- Structured event log (queryable audit trail) -----------------------
+# If enabled, EVERY PASS and FAIL decision is written as a
+# document/row with the detected weight, its OCR confidence, the
+# matched target, tolerance, decision, reason, and timestamp -- the
+# same facts the live annotated overlay shows. The PASS event that
+# fills the last remaining slot across all targets also carries
+# batch_complete: true -- the "two ~10.0 and two ~69.0 readings in
+# sequence" success signal. The snapshot above still only fires on
+# PASS, and is independent of this -- it doesn't require this to be
+# enabled (or vice versa).
+
+# Which backend to write events to: "none" (default -- no structured
+# event logging, decisions still go to the console/log file), "mongo",
+# or "sql". Exactly one backend is active at a time -- this is a single
+# switch, not independent toggles, so leaving stale mongo_uri/sql_uri
+# values below has no effect unless this selects them.
+event_log_backend: mongo
+
+# --- MongoDB backend (used when event_log_backend: mongo) ---------------
+
+# MongoDB connection URI. Required when event_log_backend is "mongo".
+mongo_uri: mongodb://localhost:27017
+
+# Database and collection the event documents are written into.
+mongo_database: powder_line_vision
+mongo_collection: weighing_events
+
+# --- SQL backend (used when event_log_backend: sql) ----------------------
+# Generic across SQL engines via SQLAlchemy -- sql_uri is a normal
+# SQLAlchemy connection URL, so this works with whatever SQL server
+# your site actually runs, not one hardcoded engine. The table is
+# created automatically (if missing) with a fixed weighing-event
+# schema, so there's no separate schema-setup step.
+
+# Examples:
+#   sqlite:///weighing_events.db                          (local file, no server, no extra driver needed)
+#   postgresql+psycopg2://user:password@host:5432/dbname  (needs: pip install psycopg2-binary)
+#   mssql+pyodbc://user:password@host/dbname?driver=ODBC+Driver+17+for+SQL+Server  (needs: pip install pyodbc)
+#   mysql+pymysql://user:password@host:3306/dbname        (needs: pip install pymysql)
+# Required when event_log_backend is "sql".
+sql_uri: ""
+
+# Table the event rows are written into.
+sql_table: weighing_events

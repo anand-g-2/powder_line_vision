@@ -1,0 +1,108 @@
+# powder_line_vision — runtime requirements
+# Station 1 (Weighing Verification): the weighing-region gate is
+# classical CV (background subtraction on a calibrated region, §4.1);
+# the scale's display value is read via PaddleOCR (`.ocr()`) on a
+# tight, calibrated crop of just the digits.
+#
+# paddleocr>=2.9 pulls in `stringzilla`, which fails to build here
+# (MSVC internal compiler error on this toolchain — an environment
+# issue, not a code issue). paddleocr==2.7.3 avoids it and was
+# verified end-to-end in this environment: PaddleOCR().ocr() correctly
+# read a synthetic "12.34" crop at 0.9999 confidence. Its .ocr() API
+# (not the newer .predict()) is what src/reading/paddle_display_reader.py
+# targets. paddlepaddle(-gpu)==2.6.2 requires numpy<2 (ABI mismatch
+# otherwise) — numpy is pinned accordingly.
+#
+# CPU-only version (for Raspberry Pi 5 / any machine without an NVIDIA
+# GPU). The development PC's copy pins the GPU builds instead:
+# paddlepaddle-gpu plus the nvidia-*-cu11 CUDA/cuDNN packages, and the
+# +cu124 torch/torchvision wheels. Here those are replaced with plain
+# paddlepaddle and plain torch/torchvision from PyPI, and the nvidia-*
+# packages are dropped. Same models, same accuracy, just slower per
+# frame. PaddleDisplayReader detects that there's no GPU and runs on
+# the CPU by itself.
+#
+# numpy==1.26.4 needs Python <= 3.12 (no wheels for newer Pythons).
+
+opencv-python==4.10.0.84
+numpy==1.26.4
+structlog==25.4.0
+# webapp/system_metrics.py (System Health panel): memory, CPU, temperature.
+psutil==7.2.2
+#paddleocr==2.7.3
+#paddlepaddle==2.6.2
+
+# Centralized decision/control config (config/station1_config.yaml, §5
+# of README.md). Already installed transitively via paddleocr, but
+# declared directly since src/config.py imports it.
+PyYAML==6.0.3
+
+# Station 2 (Pour Sequence Verification, design proposal §05): a
+# YOLOv8n detector fine-tuned to tell blue_plate from black_plate
+# regardless of the powder color inside. See scripts/split_dataset.py,
+# scripts/augment_dataset.py, scripts/train_plate_detector.py.
+#
+# torch/torchvision: the plain PyPI builds, which are CPU-only on Linux
+# ARM (Raspberry Pi). Same versions as the GPU build on the development
+# PC, without the +cu124 suffix. Training works too, just much slower.
+#
+# albumentations is pinned below 2.0: newer releases depend on
+# `albucore>=0.0.24`, which requires `stringzilla`, and that fails to
+# build here for the same MSVC toolchain reason paddleocr>=2.9 does
+# (see above) — same root cause, different package.
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.124
+albumentations==1.4.18
+
+# NCNN runtime for Station 2's exported plate detector
+# (station2_config.yaml's plate_detector_weights -> best_ncnn_model,
+# scripts/export_plate_detector.py). Without it ultralytics cannot load
+# the NCNN model, and the Pi falls back to ~4.5 fps on the .pt.
+ncnn==1.0.20260526
+
+# Multi-object tracking for Station 2's two-plates-per-pour tracking
+# (src/detection/plate_tracker.py) -- ByteTrack's real Kalman-filter
+# motion model bridges occlusion+movement (e.g. mid-pour), and its
+# min_hits confirmation scheme suppresses one-off false detections,
+# neither of which a hand-rolled IoU-only tracker could do reliably.
+# Pinned to 19.0.0 specifically: it's a known-working configuration
+# (verified against this exact confidence-score/occlusion scenario
+# before adopting it) -- boxmot 20+ changed its tracker API shape.
+# lapx is a drop-in replacement for `lap` with prebuilt Windows wheels
+# (`lap` itself has none) -- boxmot's assignment solver imports `lap`.
+boxmot==19.0.0
+lapx==0.9.4
+
+# Structured, queryable event log (station1_config.yaml's
+# event_log_backend) -- every PASS weighing decision, in parallel with
+# (and independent of) the audit snapshot. Clean prebuilt-wheel install
+# on this toolchain, unlike the packages pinned above. dnspython is
+# pymongo's own transitive dependency (mongodb+srv:// URI support),
+# declared directly since it's resolved automatically either way.
+pymongo==4.17.0
+dnspython==2.8.0
+
+# SQL backend for the same event log (event_log_backend: sql). Only
+# talks SQL through SQLAlchemy's engine abstraction -- which actual
+# database (Postgres, MySQL, SQL Server, ...) is decided entirely by
+# station1_config.yaml's sql_uri at runtime, so no specific driver is
+# pinned here. SQLite needs none (built into Python); anything else
+# needs its driver installed separately, e.g. psycopg2-binary for
+# Postgres or pyodbc for SQL Server -- see station1_config.yaml's
+# sql_uri comment.
+SQLAlchemy==2.0.36
+
+# Local demo web app (webapp/app.py) -- upload a video for either
+# station and play back the annotated result in the browser.
+flask==3.1.3
+
+# Webapp Calibration tab edits config/station*_config.yaml in place
+# (webapp/station_settings.py) -- ruamel's round-trip mode keeps those
+# files' explanatory comments intact, which PyYAML's dump would drop.
+ruamel.yaml==0.19.1
+
+# Station 2's optional OK/NC output to the client's PLC over Modbus TCP
+# (src/utils/plc_modbus_output.py, station2_config.yaml's
+# plc_output_enabled). Only imported when that output is enabled.
+pymodbus==3.8.6
