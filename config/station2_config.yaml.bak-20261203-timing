@@ -1,0 +1,177 @@
+# powder_line_vision — Station 2 (Pour Sequence Verification) configuration
+#
+# Every decision/control parameter for the pour-sequence station lives
+# here, in one place, mirroring config/station1_config.yaml's pattern
+# so it can be tuned without touching code.
+#
+# One mould cycle: the operator pours a pair of BLUE plates into the
+# mould, flattens it, pours a pair of RED plates, spreads it with a
+# fork, then brings the press down. The station decides PASS if blue
+# came before red within second_pour_timeout_seconds, FAIL (NC)
+# otherwise. After a PASS the next pour starts the next cycle; an NC
+# stays latched -- later pours count toward the same mould -- until the
+# operator resets it from the webapp's popup. The press stroke itself is not
+# watched (the operator pours blue while the zone is still dim from the
+# press, so gating detection on it missed blue every cycle).
+#
+# Calibration (WHERE the pour zone is in the frame) lives in a separate
+# JSON file produced by src/calibration/calibrate_pour_zone.py — this
+# file is HOW the station decides once it's looking at the right spot.
+
+# --- Start automatically (webapp/autostart.py) ----------------------------
+# true: the webapp starts this station on its assigned camera by itself
+# whenever the Pi boots, and again if it crashes -- nobody has to press
+# Start. Pressing Stop on the Live Monitoring page keeps it stopped until
+# Start is pressed again or the Pi reboots. Turn on only after the
+# first-time Calibration is saved and a test run looks right; takes
+# effect within a few seconds, no restart needed.
+autostart: false
+
+# --- Detector ------------------------------------------------------------
+# YOLO11n trained on pour-zone crops (scripts/train_plate_detector.py)
+# with classes yellow_plate and red_plate. It only ever sees the pour-zone
+# crop. v5 (2026-11-05): the client repainted the blue plates yellow
+# (blue was confused with the operators' gloves, masks and uniforms).
+# Trained fresh from COCO yolo11n.pt on WIN_20261105_11_47_15_Pro.mp4
+# only (labeled full frames, cut into pour-zone crops by
+# scripts/build_mixed_plate_dataset.py), with and without extra light on
+# the pour zone. Previous model (blue/red):
+# models/detection/runs/plate_v4_yolo11n/weights/best_ncnn_model
+# Runs the NCNN export of that .pt (scripts/export_plate_detector.py, imgsz
+# 416): ~9.3 fps end-to-end on the Pi 5 vs ~4.5 fps for the .pt. Re-export
+# after every retrain.
+plate_detector_weights: models/detection/runs/plate_v6_run1_baseline/weights/best_ncnn_model
+
+# Minimum detection confidence (0-1) for a detection to count at all.
+# 0.4 for v5: replaying the pour logic over the training video, every
+# threshold from 0.05 to 0.60 found all 48 pours with the right colour
+# and no phantom pours; the dim red pours start dropping out above 0.69.
+# 0.4 leaves headroom for scores falling on new footage.
+plate_detector_confidence: 0.4
+
+# Must match the size the detector was trained at.
+plate_detector_imgsz: 416
+
+# --- Pour sequence ---------------------------------------------------------
+# The only PASS path is pour_sequence[0] then pour_sequence[1]. The
+# second colour first, or the first colour twice, FAILs. Apart from second_pour_timeout_seconds
+# below, there is no timeout -- the station waits for the second pour
+# for as long as the operator takes. Values must match the detector's
+# class names exactly (yellow_plate, red_plate).
+pour_sequence:
+  - yellow_plate
+  - red_plate
+
+# NC if the second colour (red) hasn't been poured this many seconds
+# after the first (blue) pour finished -- timed from the last frame the
+# blue plates were seen in the pour zone to red's pour being confirmed
+# (~0.5 s after red appears). Measured on WIN_20261007_18_26_08_Pro.mp4
+# (data/test_videos/), blue last seen -> red first seen: a normal batch
+# took 9.4 s (normal is ~10 s across batches); the delayed-red batch
+# took 15.35 s, so at 15 s it trips just 0.35 s before red appears.
+# Delete the line to wait indefinitely.
+second_pour_timeout_seconds: 15.0
+
+# --- Pour events (src/pipeline/colour_event_detector.py) ------------------
+# A pour shows up in the pour zone as a 1-2 s block of same-colour
+# detections. A colour counts as a pour once it's detected in at least
+# pour_min_fraction of the frames in the last pour_window_seconds (and at
+# least pour_min_samples frames) -- a one-off false detection never does.
+pour_window_seconds: 0.5
+pour_min_fraction: 0.6
+pour_min_samples: 3
+
+# A pour ends once its colour has been absent this long. Bridges brief
+# dropouts mid-pour (a hand covering a plate, dark blue plates in shadow)
+# so one pour never counts twice; a second pour of the same colour needs
+# a real gap first.
+pour_end_gap_seconds: 1.5
+
+# --- Processing rate (src/pipeline/processing_rate.py) --------------------
+# Station 2 skips frames it can't keep up with (a live camera always
+# hands over its newest frame), so a slow machine stays current but sees
+# fewer frames. Confirming a pour needs >= 6 processed frames per second
+# (pour_min_samples within pour_window_seconds); below this many, a
+# warning is logged (at most every 30 s) because pours may be missed.
+min_processing_fps: 8.0
+
+# --- Audit snapshot (design proposal §6.4) -------------------------------
+# Unlike Station 1 (PASS only, §4.3), §6.4 calls for image evidence on
+# EVERY pass/fail decision from Station 2 — so a snapshot is saved here
+# on both PASS and FAIL. Leave blank to disable snapshot saving.
+# Disabled 2026-10-16: no snapshot images are saved (snapshot_path is
+# logged as empty). Set back to snapshots/station2 to re-enable.
+snapshot_dir:
+snapshot_prefix: sequence_event
+
+# --- Structured event log -------------------------------------------------
+# Independent of the snapshot above, same switch as Station 1's: every
+# PASS/FAIL decision is written as one document/row with the decision,
+# timestamp, the cycle's pours in order (e.g. "blue_plate,red_plate"),
+# reason and snapshot path.
+
+# Which backend to write events to: "none" (no structured event logging,
+# decisions still go to the console/log file), "mongo", or "sql".
+# Exactly one backend is active at a time -- leaving stale
+# mongo_uri/sql_uri values below has no effect unless this selects them.
+event_log_backend: sql
+
+# --- MongoDB backend (used when event_log_backend: mongo) ---------------
+
+# MongoDB connection URI. Required when event_log_backend is "mongo".
+mongo_uri: mongodb://localhost:27017
+
+# Database and collection the event documents are written into.
+mongo_database: powder_line_vision
+mongo_collection: sequence_events
+
+# --- SQL backend (used when event_log_backend: sql) ----------------------
+# Generic across SQL engines via SQLAlchemy -- sql_uri is a normal
+# SQLAlchemy connection URL. The table is created automatically (if
+# missing) with Station 2's sequence-event schema.
+
+# Examples:
+#   sqlite:///sequence_events.db                          (local file, no server, no extra driver needed)
+#   postgresql+psycopg2://user:password@host:5432/dbname  (needs: pip install psycopg2-binary)
+#   mssql+pyodbc://user:password@host/dbname?driver=ODBC+Driver+17+for+SQL+Server  (needs: pip install pyodbc)
+#   mysql+pymysql://user:password@host:3306/dbname        (needs: pip install pymysql)
+# Required when event_log_backend is "sql".
+sql_uri: sqlite:///sequence_events.db
+
+# Table the event rows are written into.
+sql_table: sequence_events
+
+# --- PLC output (src/utils/plc_modbus_output.py) ---------------------------
+# Sends the OK/NC result to the client's PLC over Modbus TCP so the PLC
+# can control the machine from it. The Pi is the Modbus client and writes
+# three holding registers on the PLC, starting at plc_modbus_start_register:
+#   +0  status     0 = undecided, 1 = OK, 2 = NC (held until operator reset)
+#   +1  heartbeat  +1 every processed frame (wraps 65535 -> 0)
+#   +2  cycle      current mould cycle number (wraps 65535 -> 0)
+# The PLC must treat "heartbeat unchanged for ~2 s" as NC -- that is the
+# only way it can tell the vision system has stopped.
+#
+# Disabled until the PLC details are confirmed with the client. To
+# enable: set plc_output_enabled to true and plc_modbus_host to the PLC's
+# IP address, then restart Station 2.
+plc_output_enabled: false
+
+# The PLC's IP address (required when plc_output_enabled is true).
+plc_modbus_host:
+
+# Modbus TCP port and unit (slave) id on the PLC. 502 / 1 are the usual
+# defaults -- confirm with the client's PLC programmer.
+plc_modbus_port: 502
+plc_modbus_unit_id: 1
+
+# Address of the first of the three registers, 0-based as sent on the
+# wire. A PLC manual that says "40001" usually means 0 here.
+plc_modbus_start_register: 0
+
+# Registers are rewritten this often (and immediately when the status
+# changes), so the heartbeat stays fresh for the PLC's watchdog.
+plc_modbus_write_interval_seconds: 0.2
+
+# How long one connect/write to the PLC may take before it counts as
+# failed. Failures are logged and never slow down frame processing.
+plc_modbus_timeout_seconds: 1.0
