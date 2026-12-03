@@ -40,7 +40,7 @@ autostart: false
 # Runs the NCNN export of that .pt (scripts/export_plate_detector.py, imgsz
 # 416): ~9.3 fps end-to-end on the Pi 5 vs ~4.5 fps for the .pt. Re-export
 # after every retrain.
-plate_detector_weights: models/detection/runs/plate_v5_run1_baseline/weights/best_ncnn_model
+plate_detector_weights: models/detection/runs/plate_v6_run1_baseline/weights/best_ncnn_model
 
 # Minimum detection confidence (0-1) for a detection to count at all.
 # 0.4 for v5: replaying the pour logic over the training video, every
@@ -73,13 +73,16 @@ pour_sequence:
 second_pour_timeout_seconds: 15.0
 
 # --- Pour events (src/pipeline/colour_event_detector.py) ------------------
-# A pour shows up in the pour zone as a 1-2 s block of same-colour
+# A pour shows up in the pour zone as a short block of same-colour
 # detections. A colour counts as a pour once it's detected in at least
 # pour_min_fraction of the frames in the last pour_window_seconds (and at
 # least pour_min_samples frames) -- a one-off false detection never does.
-pour_window_seconds: 0.5
+# 2026-12-03: window 0.5 s -> 0.3 s, min samples 3 -> 2 (with v6). Some red
+# pours stay in the zone only 3-4 frames (~0.25 s at 15 fps) and never
+# confirmed at 0.5 s, giving false NCs. 0.3 s needs 3 of 5 frames at 15 fps.
+pour_window_seconds: 0.3
 pour_min_fraction: 0.6
-pour_min_samples: 3
+pour_min_samples: 2
 
 # A pour ends once its colour has been absent this long. Bridges brief
 # dropouts mid-pour (a hand covering a plate, dark blue plates in shadow)
